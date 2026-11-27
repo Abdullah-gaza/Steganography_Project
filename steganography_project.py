@@ -1,22 +1,20 @@
-
+ث
 import os
 import subprocess
 import filecmp
 
-# Work with files in the same folder as the Python script
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 
 def hide_file():
-    # Select the original image and the secret file
-    image_file = "original_image.jpg"
+       image_file = "original_image.jpg"
     secret_file = "secret_message.txt"
     output_file = "stego_image.jpg"
     if not os.path.exists(image_file) or not os.path.exists(secret_file):
         print("Error: The original image or secret file is missing.")
         return
 
-    # Hide the secret file inside a new image
+    
     result = subprocess.run([
         "steghide", "embed",
         "-cf", image_file,
@@ -32,7 +30,6 @@ def hide_file():
 
 
 def extract_file():
-    # Select the image with hidden data
     hidden_image = "stego_image.jpg"
     recovered_file = "extracted_message.txt"
 
@@ -40,7 +37,7 @@ def extract_file():
         print("Error: The hidden image was not found.")
         return
 
-    # Extract the secret file from the image
+
     result = subprocess.run([
         "steghide", "extract",
         "-sf", hidden_image,
@@ -55,7 +52,6 @@ def extract_file():
 
 
 def check_files():
-    # Compare the original and extracted files
     original_file = "secret_message.txt"
     recovered_file = "extracted_message.txt"
 
@@ -69,7 +65,7 @@ def check_files():
         print("The files are different.")
 
 
-# Show the menu until the user chooses to exit
+
 while True:
     print("\n--- Steganography Project ---")
     print("1. Hide a file")
